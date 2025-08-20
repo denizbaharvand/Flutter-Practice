@@ -4,6 +4,8 @@ final class StoreState {
   //
   final bool loading;
 
+  final Product? intialProduct;
+
   final List<Product> products;
 
   final List<CategoryData> categories;
@@ -12,22 +14,26 @@ final class StoreState {
     required this.loading,
     required this.products,
     required this.categories,
+    required this.intialProduct,
   });
 
   const StoreState.init()
     : loading = false,
       products = const [],
+      intialProduct= null,
       categories = const [];
 
   StoreState copyWith({
     bool? loading,
     List<CategoryData>? categories,
     List<Product>? products,
+    Product ? intialProduct,
   }) {
     return StoreState(
       loading: loading ?? this.loading,
       products: products ?? this.products,
       categories: categories ?? this.categories,
+      intialProduct: intialProduct ?? this.intialProduct,
     );
   }
 }

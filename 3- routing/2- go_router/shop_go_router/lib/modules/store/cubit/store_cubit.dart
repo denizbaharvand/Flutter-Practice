@@ -9,7 +9,12 @@ class StoreCubit extends Cubit<StoreState> {
   //
   final StoreRepository storeRepo;
 
-  StoreCubit({required this.storeRepo}) : super(StoreState.init()) {
+  final int? intialProductId;//queryparam
+
+  StoreCubit({
+    required this.storeRepo,
+    this.intialProductId,
+    }) : super(StoreState.init()) {
     onInit();
   }
 
@@ -17,11 +22,16 @@ class StoreCubit extends Cubit<StoreState> {
     emit(state.copyWith(loading: true));
     final productRes = await storeRepo.getProducts();
     final categoriesRes = await storeRepo.getCategories();
+    Product? intialProduct;
+     if(intialProductId != null){
+        intialProduct = await storeRepo.getProduct(id: intialProductId!);
+     }
     emit(
       state.copyWith(
         loading: false,
         products: productRes,
         categories: categoriesRes,
+        intialProduct: intialProduct,
       ),
     );
   }

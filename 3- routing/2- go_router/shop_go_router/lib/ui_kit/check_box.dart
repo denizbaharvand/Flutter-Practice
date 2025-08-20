@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+ import 'package:flutter/material.dart';
 import 'ui_kit.dart' as U;
 
 class CheckBox extends StatelessWidget {

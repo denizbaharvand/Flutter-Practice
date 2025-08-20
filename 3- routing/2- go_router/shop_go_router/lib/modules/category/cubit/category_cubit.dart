@@ -10,14 +10,17 @@ class CategoryCubit extends Cubit<CategoryState> {
   //
   final int id;
 
+  final CategoryData? intialdata;
+
   final StoreRepository _storeRepo;
 
   CategoryCubit({
     required StoreRepository storeRepo,
+    this.intialdata,
     required this.id,
   })  : _storeRepo = storeRepo,
         super(
-          CategoryState.init(),
+          CategoryState.init(category: intialdata),
         ) {
     onInit();
   }

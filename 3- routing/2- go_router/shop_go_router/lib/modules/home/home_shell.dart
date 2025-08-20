@@ -8,9 +8,12 @@ class HomeShell extends StatelessWidget {
   //
   final StatefulNavigationShell child;
 
+  final bool hideNaBar;//جهت شرطی کردن باتم نویگیشن
+
   const HomeShell({
     super.key,
     required this.child,
+    required this.hideNaBar, 
   });
 
   @override
@@ -27,7 +30,48 @@ class HomeShell extends StatelessWidget {
             height: double.infinity,
             width: 200,
           ),
-          bottomNavigationBar: BlocBuilder<HomeCubit, HomeState>(
+          // bottomNavigationBar:hideNaBar ?null : BlocBuilder<HomeCubit, HomeState>(
+          //   builder: (context, state) {
+          //     return U.NavigationBar(
+          //       selectedIndex: child.currentIndex,
+          //       destinations: [
+          //         U.NavigationDestination(
+          //           title: 'دسته‌بندی',
+          //           icon: U.Icons.category,
+          //         ),
+          //         U.NavigationDestination(
+          //           title: 'سبدخرید',
+          //           badgeCount: state.shopItemsCount,
+          //           icon: U.Icons.shopCart,
+          //         ),
+          //         U.NavigationDestination(
+          //           title: 'فروشگاه',
+          //           icon: U.Icons.store,
+          //         ),
+          //         U.NavigationDestination(
+          //           title: 'علاقه‌مندی‌ها',
+          //           badgeCount: state.favsCount,
+          //           icon: U.Icons.favorites,
+          //         ),
+          //         U.NavigationDestination(
+          //           title: 'پروفایل',
+          //           icon: U.Icons.profile,
+          //         ),
+          //       ],
+          //       onDestinationChanged: child.goBranch,//با این کار باتم نویگیشن عوض میشه
+          //     );
+          //   },
+          // ) ,
+          body: Stack(
+            clipBehavior: Clip.none,//جهت رفع اورفلو
+            children: [
+               Center(child: child),
+              AnimatedPositioned(
+
+                bottom: hideNaBar ? -20 : 0,
+                
+                duration: U.Theme.secondaryDuration,
+                child: BlocBuilder<HomeCubit, HomeState>(
             builder: (context, state) {
               return U.NavigationBar(
                 selectedIndex: child.currentIndex,
@@ -55,19 +99,13 @@ class HomeShell extends StatelessWidget {
                     icon: U.Icons.profile,
                   ),
                 ],
-                onDestinationChanged: child.goBranch,
+                onDestinationChanged: child.goBranch,//با این کار باتم نویگیشن عوض میشه
               );
             },
-          ),
-          body: Column(
-            children: [
-              U.AppBar.primary(
-                onMenuPressed: () {},
-                onNotifPressed: () {},
-              ),
-              Expanded(
-                child: child,
-              ),
+          ) ,
+                ),
+              
+             
             ],
           ),
         );

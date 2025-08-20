@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '/modules/category/category_page.dart';
 import '../../domains/store/models/category.dart';
@@ -18,29 +18,33 @@ class CategoryCard extends StatelessWidget {
           CategoryPage.route,
           pathParameters: {
             'id': data.id.toString(),
-          },
-        );
+          },//اگه از یوار ال وارد بشه تا اینجا
+          extra: data,//دیگه لازم نیس رفرش اضافی بگیره
+        );//اگه با اپ وارد بشه تا اینجا یعنی رفرش اضافی نمیخوره 
       },
-      child: SizedBox(
-        child: Container(
-          height: 320,
-          width: 200,
-          padding: const EdgeInsets.all(8.0),
-          decoration: BoxDecoration(
-            color: data.color,
-            borderRadius: BorderRadius.circular(U.Theme.r15),
-          ),
-          child: Column(
-            children: [
-              const Spacer(),
-              U.Image(path: data.image, height: 160, width: 160),
-              const Spacer(),
-              Text(
-                data.title,
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
-              ),
-              const Spacer(),
-            ],
+      child: Hero(
+        tag: "category${data.id}",//باید یونیک باشه
+        child: SizedBox(
+          child: Container(
+            height: 320,
+            width: 200,
+            padding: const EdgeInsets.all(8.0),
+            decoration: BoxDecoration(
+              color: data.color,
+              borderRadius: BorderRadius.circular(U.Theme.r15),
+            ),
+            child: Column(
+              children: [
+                const Spacer(),
+                U.Image(path: data.image, height: 160, width: 160),
+                const Spacer(),
+                Text(
+                  data.title,
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                ),
+                const Spacer(),
+              ],
+            ),
           ),
         ),
       ),

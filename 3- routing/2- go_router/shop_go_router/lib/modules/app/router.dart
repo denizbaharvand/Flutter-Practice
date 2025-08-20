@@ -1,4 +1,7 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shop_go_router/domains/store/models/category.dart';
 import 'package:shop_go_router/modules/app/transitions.dart';
 import 'package:shop_go_router/modules/categories/categories_page.dart';
 import 'package:shop_go_router/modules/category/category_page.dart';
@@ -13,7 +16,11 @@ import 'package:shop_go_router/modules/profile/profile_page.dart';
 import 'package:shop_go_router/modules/shop_cart/shop_cart_page.dart';
 import 'package:shop_go_router/modules/store/store_page.dart';
 
+
+// final rootNavKey=GlobalKey<NavigatorState>();//توی کتگوری مثلا میخوایم اپ با ر و.. نیاره درواقع روت رو بهم میزنیم
+
 final router = GoRouter(
+  // navigatorKey: rootNavKey,
   initialLocation: StorePage.route,
   redirect: (context, state) {
     print('state.fullPath');
@@ -31,7 +38,9 @@ final router = GoRouter(
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
-        return HomeShell(child: navigationShell);
+        return HomeShell(
+          hideNaBar :  [CategoriesPage.route].contains(state.topRoute?.name ?? ""),//جهت کنترل باتن نویگیشن
+          child: navigationShell);
       },
       branches: [
         StatefulShellBranch(
@@ -46,13 +55,17 @@ final router = GoRouter(
                 GoRoute(
                   path: CategoryPage.route,
                   name: CategoryPage.route,
-                  builder: (context, state) {
-                    return CategoryPage(
+                  pageBuilder: (context, state) {
+                    return GoNoTransition(key: state.pageKey,child: CategoryPage(
+                      data: state.extra as CategoryData?,
                       categoryId: int.parse(
                         state.pathParameters['id']!,
                       ),
-                    );
+                    ));
                   },
+                  // parentNavigatorKey: rootNavKey,//وقتی میخوایم هوم شل رو نادیده بگیره و روت رو بهم میزنه
+                 
+                 
                 ),
               ],
             )
@@ -75,7 +88,10 @@ final router = GoRouter(
               path: StorePage.route,
               name: StorePage.route,
               builder: (context, state) {
-                return StorePage();
+              //  state.uri.queryParameters['pid'] ;//optional ,
+                return StorePage(
+                  intialProductId: int.tryParse(state.uri.queryParameters['pid'] ?? '')
+                );
               },
             )
           ],
