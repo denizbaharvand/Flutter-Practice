@@ -32,7 +32,16 @@ class CategoryCubit extends Cubit<CategoryState> {
   }
 
   Future<void> getProducts() async {
-    final res = await _storeRepo.getProducts(categoryId: id);
+    final res = await _storeRepo.getProducts(
+      categoryId: id,
+      minRate: state.minRate,
+      maxPrice: state.maxPrice,
+      maxRate: state.maxRate,
+      minprice: state.minPrice,
+      order: state.order,
+      sort: state.sort,
+      )
+      ;
     emit(state.copyWith(products: res));
   }
 
@@ -44,5 +53,34 @@ class CategoryCubit extends Cubit<CategoryState> {
       getProducts(),
     ]);
     emit(state.copyWith(loading: false));
+  }
+
+  void onRatingRangeChanged(double min,double max){
+    emit(state.copyWith(
+      minRate: min,
+      maxRate: max,
+    ));
+  }
+
+  void onPriceRangeChanged(double min, double max) {
+    emit(state.copyWith(
+      minPrice: min.round(),
+      maxPrice: max.round(),
+    ));
+  }
+
+  void onSortChanged(int value){
+    emit(state.copyWith(sort: value));
+  }
+
+  void onOrderChanged(int value) {
+    emit(state.copyWith(order: value));
+  }
+
+//چون از ریپو خبر میگیریم
+  Future<void> onFilterApplyTapped() async{
+    //
+   await getProducts();
+    // await Future.delayed(const Duration(seconds: 1));
   }
 }

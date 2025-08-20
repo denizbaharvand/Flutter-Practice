@@ -46,10 +46,18 @@ class StoreRepository {
     return res.firstWhere((e) => e.id == id);
   }
 
-  Future<List<Product>> getProducts({int? categoryId}) async {
+  Future<List<Product>> getProducts({
+    int? categoryId,
+    int? minprice,
+    int? maxPrice,
+    double? minRate,
+    double? maxRate,
+    int? sort,
+    int? order,
+    }) async {
     final categories = await getCategories();
     await Future.delayed(Duration(milliseconds: _delay));
-    final products = [
+    List<Product> products = [
       Product(
         id: 0,
         title: 'گلکسی S23 Ultra',
@@ -181,14 +189,16 @@ class StoreRepository {
         categoryData: categories[3],
       ),
     ];
-
+    
     if (categoryId != null) {
-      return products
+      products= products
           .where(
             (e) => e.categoryData.id == categoryId,
           )
           .toList();
     }
+
+    
 
     return products;
   }
