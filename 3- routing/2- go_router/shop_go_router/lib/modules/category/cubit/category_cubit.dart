@@ -78,9 +78,17 @@ class CategoryCubit extends Cubit<CategoryState> {
   }
 
 //چون از ریپو خبر میگیریم
-  Future<void> onFilterApplyTapped() async{
+  Future<bool> onFilterApplyTapped() async{
     //
-   await getProducts();
+    
+      emit(state.copyWith(loading: true));
+      await getProducts();
+      emit(state.copyWith(filterLoading: false));
+      return true;
+    }
+      
+    
+
+   
     // await Future.delayed(const Duration(seconds: 1));
   }
-}

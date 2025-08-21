@@ -46,7 +46,7 @@ class CategoryPage extends StatelessWidget {
           backgroundColor: U.Theme.background,
           body: BlocBuilder<CategoryCubit, CategoryState>(
             builder: (context, state) {
-              final CategoryCubit=context.read<CategoryCubit>();
+              final categoryCubit=context.read<CategoryCubit>();
               return AnimatedContainer(
                 duration: const Duration(milliseconds: 500),
                 color: state.category?.color.withValues(alpha: 0.5) ??
@@ -56,7 +56,7 @@ class CategoryPage extends StatelessWidget {
                     U.AppBar.secondary(
                       title: state.category?.title ?? 'دسته بندی',
                       action: U.IconButton(icon: U.Image(path: U.Icons.filter),onPressed:(){
-                        CategoryFilterBtm.show(context, categoryCubit: CategoryCubit);
+                        CategoryFilterBtms.show(context, categoryCubit: categoryCubit);
                       } ,),
                       onBackPressed: () {
                         Navigator.of(context).pop();

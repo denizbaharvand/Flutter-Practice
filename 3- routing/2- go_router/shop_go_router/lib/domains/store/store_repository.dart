@@ -52,8 +52,8 @@ class StoreRepository {
     int? maxPrice,
     double? minRate,
     double? maxRate,
-    int? sort,
-    int? order,
+    int? sort= 0,
+    int? order =0,
     }) async {
     final categories = await getCategories();
     await Future.delayed(Duration(milliseconds: _delay));
@@ -196,6 +196,37 @@ class StoreRepository {
             (e) => e.categoryData.id == categoryId,
           )
           .toList();
+    }
+
+    if (minRate != null){
+      products=products.where((e)=>e.rating >= minRate).toList();
+    }
+
+    if(maxRate != null){
+      products=products.where((e)=>e.rating <= maxRate).toList();
+    }
+
+    if (minprice !=null){
+      products=products.where((e)=>e.price >=minprice).toList();
+    }
+
+    if (maxPrice != null) {
+      products = products.where((e) => e.price <= maxPrice).toList();
+    }
+
+    if(sort !=null){
+      if(sort==0){
+        products.sort((a, b) => a.price.compareTo(b.price));
+      } else if (sort==1)
+{
+  products.sort((a, b) => a.rating.compareTo(b.rating));
+}      
+    }
+
+    if(order!=null){
+      if(order==1){
+        products =products.reversed.toList();
+      }
     }
 
     

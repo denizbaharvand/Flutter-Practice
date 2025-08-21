@@ -5,6 +5,8 @@ class CategoryState {
   //
   final bool loading;
 
+  final bool filterLoading;
+
   final CategoryData? category;
 
   final List<Product> products;
@@ -23,6 +25,7 @@ class CategoryState {
 
   const CategoryState({
     required this.loading,
+    required this.filterLoading,
     required this.category,
     required this.products,
     required this.maxPrice,
@@ -36,6 +39,7 @@ class CategoryState {
 
   const CategoryState.init({this.category})
       : loading = false,
+      filterLoading=false,
         
         products = const [],
 
@@ -49,6 +53,7 @@ class CategoryState {
 
   CategoryState copyWith({
     bool? loading,
+    bool?filterLoading,
     CategoryData? category,
     List<Product>? products,
     double? minRate,
@@ -60,6 +65,7 @@ class CategoryState {
   }) {
     return CategoryState(
       loading: loading ?? this.loading,
+      filterLoading: filterLoading ?? this.filterLoading,
       category: category ?? this.category,
       products: products ?? this.products,
       minRate: minRate ?? this.maxRate,
